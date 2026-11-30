@@ -1,31 +1,16 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
-    },
-    {
-      "src": "api/agent.py",
-      "use": "@vercel/python"
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "installCommand": "pip install -r requirements.txt",
+  "functions": {
+    "api/**/*.py": {
+      "runtime": "python3.9"
     }
-  ],
-  "routes": [
+  },
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/agent.py"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/frontend/$1"
+      "source": "/api/:path*",
+      "destination": "/api/agent.py"
     }
-  ],
-  "env": {
-    "AZURE_PROJECT_ENDPOINT": "@azure_project_endpoint",
-    "AZURE_VENTAS_AGENT_NAME": "@azure_ventas_agent_name",
-    "AZURE_SOPORTE_AGENT_NAME": "@azure_soporte_agent_name"
-  }
+  ]
 }
