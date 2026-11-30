@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: multicall-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --chdir server agent_server:app
+    envVars:
+      - key: AZURE_CLIENT_ID
+        sync: false
+      - key: AZURE_CLIENT_SECRET
+        sync: false
+      - key: AZURE_TENANT_ID
+        sync: false
+      - key: AZURE_PROJECT_ENDPOINT
+        sync: false
+      - key: AZURE_VENTAS_AGENT_NAME
+        value: agente-ventas-multicall
+      - key: AZURE_SOPORTE_AGENT_NAME
+        value: agente-soporte-multicall

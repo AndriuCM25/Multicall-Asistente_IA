@@ -9,7 +9,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app, origins=os.getenv('FRONTEND_URL', 'http://localhost:5173'))
+CORS(app, resources={
+    r"/*": {
+        "origins": [
+            "http://localhost:5173",
+            "https://multicall-asistente-ia-operative.vercel.app",
+            os.getenv('FRONTEND_URL', '')
+        ],
+        "methods": ["GET", "POST", "OPTIONS"],
+        "allow_headers": ["Content-Type"]
+    }
+})
 
 # Configuración
 ENDPOINT = os.getenv('AZURE_PROJECT_ENDPOINT')
