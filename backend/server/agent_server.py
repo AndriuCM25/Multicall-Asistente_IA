@@ -14,6 +14,7 @@ CORS(app, resources={
         "origins": [
             "http://localhost:5173",
             "https://multicall-asistente-ia-operative.vercel.app",
+            "https://multicall-asistenteia.vercel.app",
             os.getenv('FRONTEND_URL', '')
         ],
         "methods": ["GET", "POST", "OPTIONS"],
